@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Czy zostaniesz moją Walentynką?</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffebee, #ffcdd2);
+      overflow: hidden;
+      text-align: center;
+      color: #b71c1c;
+    }
+
+    #container {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .gif {
+      width: 180px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      height: 160px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      position: absolute;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #e53935;
+    }
+
+    #noBtn {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #757575;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+    <h1>Czy zostaniesz moją Walentynką? 💘</h1>
+
+    <img class="gif"
+      src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+      alt="cute gif">
+
+    <div class="buttons">
+      <button id="noBtn">Nie 💔</button>
+      <button id="yesBtn">Tak 💖</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("touchstart", moveButton);
+    noBtn.addEventListener("mouseenter", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 400);
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="
+          min-height:100vh;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          background:linear-gradient(180deg,#ff8a80,#ff5252);
+          color:white;
+          font-family:'Poppins', sans-serif;
+          text-align:center;
+          padding:20px;
+        ">
+          <h1>To było oczywiste od samego początku 😘</h1>
+          <p>Oficjalnie: jesteś moją Walentynką 💕</p>
+
+          <img
+            src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+            style="width:220px;margin:20px 0;border-radius:12px;"
+          >
+
+          <img
+            src="photo.jpg"
+            alt="Nasze zdjęcie"
+            style="
+              width:100%;
+              max-width:420px;
+              border-radius:16px;
+              box-shadow:0 10px 30px rgba(0,0,0,0.35);
+              margin-top:10px;
+            "
+          >
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
